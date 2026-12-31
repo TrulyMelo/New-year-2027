@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ✨ Countdown & Fireworks</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05010f;color:#fff;overflow:hidden;height:100vh}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 45%,rgba(0,0,0,.55) 100%);z-index:2}
+  .top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .badge{border:1px solid rgba(255,255,255,.28);padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+  .badge b{color:#ffe66d}
+  .center{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+  .eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:12px;opacity:.9;color:#ffd166}
+  h1{font-size:clamp(48px,9vw,118px);line-height:.88;font-weight:900;letter-spacing:-.04em;margin:10px 0 6px;text-shadow:0 0 40px #ff2d95,0 0 90px #7b2fff}
+  h1 span{background:linear-gradient(90deg,#ffe66d,#ff6b6b,#ff2d95,#7b2fff,#00e5ff,#7CFF6B,#ffe66d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:300% 0}}
+  .sub{font-size:clamp(15px,2.2vw,22px);opacity:.92;max-width:680px;line-height:1.5}
+  .countdown{display:flex;gap:12px;margin:28px 0 18px;flex-wrap:wrap;justify-content:center}
+  .card{min-width:108px;padding:16px 12px 14px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+  .card b{display:block;font-size:clamp(36px,6vw,58px);line-height:1;font-variant-numeric:tabular-nums}
+  .card span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.75}
+  .card:nth-child(1) b{color:#ffe66d}.card:nth-child(2) b{color:#ff6b6b}.card:nth-child(3) b{color:#00e5ff}.card:nth-child(4) b{color:#7CFF6B}
+  .controls{pointer-events:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  button{border:0;cursor:pointer;padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;color:#1a0033;background:#ffe66d;box-shadow:0 10px 30px rgba(255,230,109,.45)}
+  button.secondary{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+  button:active{transform:scale(.97)}
+  .hint{margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+  #happy{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;pointer-events:none;padding:20px}
+  #happy.show{display:flex}
+  #happy h2{font-size:clamp(52px,11vw,150px);line-height:.9;font-weight:900;letter-spacing:-.04em;text-shadow:0 0 30px #ffe66d,0 0 80px #ff2d95,0 0 140px #00e5ff;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+  #happy p{font-size:clamp(16px,2.5vw,26px);margin-top:10px;background:rgba(0,0,0,.35);padding:10px 18px;border-radius:999px}
+  @keyframes pop{from{transform:scale(.6) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .footer{position:fixed;bottom:14px;left:0;right:0;z-index:5;text-align:center;font-size:12px;opacity:.6;letter-spacing:.08em}
+  @media(max-width:560px){.card{min-width:76px;padding:12px 8px}.top{font-size:11px;padding:14px}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="vignette"></div>
+
+<header class="top">
+  <div class="badge">✨ NEW YEAR'S EVE • <b>2026 → 2027</b></div>
+  <div class="badge" id="localTime">—</div>
+</header>
+
+<main class="center" id="mainContent">
+  <div class="eyebrow">Countdown to midnight</div>
+  <h1><span>NEW YEAR<br>2027</span></h1>
+  <p class="sub">A brand-new chapter. New dreams, new energy, new beginnings. Stay for the fireworks at midnight.</p>
+  <div class="countdown" aria-live="polite">
+    <div class="card"><b id="d">00</b><span>Days</span></div>
+    <div class="card"><b id="h">00</b><span>Hours</span></div>
+    <div class="card"><b id="m">00</b><span>Minutes</span></div>
+    <div class="card"><b id="s">00</b><span>Seconds</span></div>
+  </div>
+  <div class="controls">
+    <button id="fireBtn">🎆 Launch Fireworks Now</button>
+    <button class="secondary" id="soundBtn">🔊 Sound: Off</button>
+    <button class="secondary" id="confettiBtn">🎉 Confetti Burst</button>
+  </div>
+  <div class="hint">Tip: Keep this tab open until midnight</div>
+</main>
+
+<div id="happy"><h2>HAPPY<br>2027! 🎉</h2><p>May this year be bold, bright & beautiful ✨</p></div>
+<div class="footer">Made for New Year's Eve • Share this page with someone you love 💛</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const target = new Date('2027-01-01T00:00:00');
+const dEl=document.getElementById('d'),hEl=document.getElementById('h'),mEl=document.getElementById('m'),sEl=document.getElementById('s');
+const localEl=document.getElementById('localTime');
+let celebrated=false, soundOn=false, audioCtx=null;
+
+// --- 3D SCENE ---
+const canvas=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x05010f,0.012);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,1000);
+camera.position.set(0,6,28);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+// Stars
+function makeStars(n,color,size){
+  const g=new THREE.BufferGeometry(), pos=[];
+  for(let i=0;i<n;i++){pos.push((Math.random()-.5)*180,(Math.random()*80)-5,(Math.random()-.5)*120);}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  const m=new THREE.PointsMaterial({color,size,transparent:true,opacity:.9});
+  return new THREE.Points(g,m);
+}
+scene.add(makeStars(700,0xffffff,0.35)); scene.add(makeStars(250,0xffe66d,0.55));
+
+// Moon
+const moon=new THREE.Mesh(new THREE.SphereGeometry(2.2,32,32),new THREE.MeshBasicMaterial({color:0xfff3b0}));
+moon.position.set(-16,14,-28); scene.add(moon);
+const moonGlow=new THREE.Mesh(new THREE.SphereGeometry(3.4,32,32),new THREE.MeshBasicMaterial({color:0xffe66d,transparent:true,opacity:.18}));
+moonGlow.position.copy(moon.position); scene.add(moonGlow);
+
+// Ground + buildings (3D city)
+const ground=new THREE.Mesh(new THREE.BoxGeometry(200,1,80),new THREE.MeshStandardMaterial({color:0x0a0620}));
+ground.position.y=-2; scene.add(ground);
+scene.add(new THREE.AmbientLight(0x8888ff,0.9));
+const light=new THREE.PointLight(0xff2d95,1.2,100); light.position.set(0,18,18); scene.add(light);
+const colors=[0x2d1b69,0x1b2a69,0x4a1042,0x0f3a4a,0x3a2a00,0x1a3a2a];
+for(let i=0;i<34;i++){
+  const w=2+Math.random()*2.2, h=3+Math.random()*9, dep=2+Math.random()*2;
+  const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,dep),new THREE.MeshStandardMaterial({color:colors[i%colors.length],roughness:.7}));
+  b.position.set(-32+i*2.05, h/2-1.5, -8 - Math.random()*6);
+  scene.add(b);
+  // glowing windows
+  for(let y=0;y<Math.floor(h);y++) for(let x=0;x<2;x++){
+    if(Math.random()>.55){
+      const win=new THREE.Mesh(new THREE.PlaneGeometry(.35,.45),new THREE.MeshBasicMaterial({color:Math.random()>.5?0xffe66d:0x00e5ff}));
+      win.position.set(b.position.x-.45+x*.9, -1+y*.9, b.position.z+dep/2+.03); scene.add(win);
+    }
+  }
+}
+
+// Fireworks particles
+let rockets=[], sparks=[];
+const palette=[0xffe66d,0xff2d95,0x00e5ff,0x7CFF6B,0xff6b6b,0xb388ff,0xff9f1c];
+function launchFirework(x){
+  const rocket=new THREE.Mesh(new THREE.SphereGeometry(.18,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));
+  rocket.position.set(x||(Math.random()-.5)*28, -1, -6);
+  rocket.userData={vy: .55+Math.random()*.25, color: palette[Math.floor(Math.random()*palette.length)]};
+  scene.add(rocket); rockets.push(rocket);
+  if(soundOn) pop(220);
+}
+function explode(pos,color){
+  const count=90+Math.floor(Math.random()*80);
+  for(let i=0;i<count;i++){
+    const s=new THREE.Mesh(new THREE.SphereGeometry(.12,6,6),new THREE.MeshBasicMaterial({color: Math.random()>.4?color:palette[Math.floor(Math.random()*palette.length)]}));
+    s.position.copy(pos);
+    const a=Math.random()*Math.PI*2, b=Math.acos(2*Math.random()-1), sp=.12+Math.random()*.28;
+    s.userData={vx:Math.cos(a)*Math.sin(b)*sp, vy:Math.cos(b)*sp, vz:Math.sin(a)*Math.sin(b)*sp, life:1};
+    scene.add(s); sparks.push(s);
+  }
+  if(soundOn) boom();
+}
+function pop(f){ try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.frequency.value=f; g.gain.value=.08; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18); o.stop(audioCtx.currentTime+.2);}catch(e){} }
+function boom(){ try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(120,audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(30,audioCtx.currentTime+.5); g.gain.setValueAtTime(.25,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.6); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+.65);}catch(e){} }
+
+// Confetti (DOM-free, using 3D planes)
+let confetti=[];
+function confettiBurst(){
+  for(let i=0;i<140;i++){
+    const c=new THREE.Mesh(new THREE.PlaneGeometry(.35,.22),new THREE.MeshBasicMaterial({color:palette[i%palette.length],side:THREE.DoubleSide}));
+    c.position.set((Math.random()-.5)*20, 12+Math.random()*8, 4);
+    c.userData={vy:-(.05+Math.random()*.12), vx:(Math.random()-.5)*.08, rot:(Math.random()-.5)*.25, life:1};
+    scene.add(c); confetti.push(c);
+  }
+}
+
+function celebrate(){
+  if(celebrated) return; celebrated=true;
+  document.getElementById('happy').classList.add('show');
+  document.getElementById('mainContent').style.opacity='0';
+  for(let i=0;i<10;i++) setTimeout(()=>launchFirework(), i*350);
+  setTimeout(confettiBurst,400); setTimeout(confettiBurst,1200);
+  setInterval(()=>{ if(Math.random()>.35) launchFirework(); }, 900);
+}
+
+function tick(){
+  const now=new Date(); localEl.textContent='Local time • '+now.toLocaleTimeString();
+  let diff=target-now;
+  if(diff<=0){ dEl.textContent='00';hEl.textContent='00';mEl.textContent='00';sEl.textContent='00'; celebrate(); return; }
+  const d=Math.floor(diff/86400000); diff%=86400000;
+  const h=Math.floor(diff/3600000); diff%=3600000;
+  const m=Math.floor(diff/60000); diff%=60000;
+  const s=Math.floor(diff/1000);
+  dEl.textContent=String(d).padStart(2,'0'); hEl.textContent=String(h).padStart(2,'0');
+  mEl.textContent=String(m).padStart(2,'0'); sEl.textContent=String(s).padStart(2,'0');
+}
+setInterval(tick,1000); tick();
+setInterval(()=>{ if(Math.random()>.55) launchFirework(); }, 1400);
+
+document.getElementById('fireBtn').onclick=()=>{ launchFirework(); launchFirework(-8); launchFirework(8); setTimeout(confettiBurst,300); };
+document.getElementById('confettiBtn').onclick=confettiBurst;
+document.getElementById('soundBtn').onclick=(e)=>{ soundOn=!soundOn; e.target.textContent=soundOn?'🔊 Sound: On':'🔊 Sound: Off'; if(soundOn) pop(440); };
+
+let t=0;
+function animate(){
+  requestAnimationFrame(animate); t+=0.008;
+  camera.position.x=Math.sin(t*.25)*1.2; camera.lookAt(0,5,0);
+  moon.position.y=14+Math.sin(t)*.25;
+  rockets=rockets.filter(r=>{ r.position.y+=r.userData.vy; r.position.x+=Math.sin(t*3)*.02; if(r.position.y>11+Math.random()*3){ explode(r.position,r.userData.color); scene.remove(r); return false;} return true; });
+  sparks=sparks.filter(s=>{ s.position.x+=s.userData.vx; s.position.y+=s.userData.vy; s.position.z+=s.userData.vz; s.userData.vy-=.004; s.userData.life-=.012; s.scale.setScalar(Math.max(s.userData.life,.05)); if(s.userData.life<=0){scene.remove(s);return false;} return true; });
+  confetti=confetti.filter(c=>{ c.position.y+=c.userData.vy; c.position.x+=c.userData.vx; c.rotation.x+=c.userData.rot; c.rotation.y+=c.userData.rot; if(c.position.y<-2){scene.remove(c);return false;} return true; });
+  renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+</script>
+</body>
+</html>
