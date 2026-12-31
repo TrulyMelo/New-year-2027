@@ -35,6 +35,12 @@
   @keyframes pop{from{transform:scale(.6) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
   .footer{position:fixed;bottom:14px;left:0;right:0;z-index:5;text-align:center;font-size:12px;opacity:.6;letter-spacing:.08em}
   @media(max-width:560px){.card{min-width:76px;padding:12px 8px}.top{font-size:11px;padding:14px}}
+ #skyMessage{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;pointer-events:none}
+#skyMessage.show{display:flex;animation:skyIn 1s ease both}
+#skyMessage h2{font-size:clamp(34px,7vw,84px);line-height:1.05;font-weight:900;color:#fff;text-shadow:0 0 25px #ffe66d,0 0 70px #ff2d95,0 0 120px #00e5ff}
+#skyMessage p{margin-top:16px;font-size:clamp(15px,2.2vw,22px);line-height:1.6;background:rgba(0,0,0,.45);padding:16px 22px;border-radius:20px;max-width:700px}
+#skyMessage .sky-stars{font-size:34px;margin-bottom:10px}
+@keyframes skyIn{from{opacity:0;transform:scale(.8) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
 </style>
 </head>
 <body>
@@ -159,6 +165,7 @@ function celebrate(){
   if(celebrated) return; celebrated=true;
   document.getElementById('happy').classList.add('show');
   document.getElementById('mainContent').style.opacity='0';
+  document.getElementById('skyMessage').classList.add('show');
   for(let i=0;i<10;i++) setTimeout(()=>launchFirework(), i*350);
   setTimeout(confettiBurst,400); setTimeout(confettiBurst,1200);
   setInterval(()=>{ if(Math.random()>.35) launchFirework(); }, 900);
@@ -194,6 +201,11 @@ function animate(){
 }
 animate();
 addEventListener('resize',()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+ <div id="skyMessage">
+  <div class="sky-stars">✨ 🇿🇦 ✨</div>
+  <h2>HAPPY NEW YEAR 2027,<br>SOUTH AFRICA!</h2>
+  <p>May 2027 bring you joy, health, success, and beautiful new beginnings.<br>Here's to new dreams, new chances, and a year full of light.</p>
+</div>
 </script>
 </body>
 </html>
