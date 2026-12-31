@@ -69,7 +69,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const target = new Date('2027-01-01T00:00:00');
+// Midnight in South Africa: 2027-01-01 00:00 SAST = 2026-12-31 22:00 UTC
+const target = new Date(Date.UTC(2026, 11, 31, 22, 0, 0));
 const dEl=document.getElementById('d'),hEl=document.getElementById('h'),mEl=document.getElementById('m'),sEl=document.getElementById('s');
 const localEl=document.getElementById('localTime');
 let celebrated=false, soundOn=false, audioCtx=null;
@@ -164,7 +165,7 @@ function celebrate(){
 }
 
 function tick(){
-  const now=new Date(); localEl.textContent='Local time • '+now.toLocaleTimeString();
+  const now=new Date(); localEl.textContent='South Africa • '+now.toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' SAST';
   let diff=target-now;
   if(diff<=0){ dEl.textContent='00';hEl.textContent='00';mEl.textContent='00';sEl.textContent='00'; celebrate(); return; }
   const d=Math.floor(diff/86400000); diff%=86400000;
